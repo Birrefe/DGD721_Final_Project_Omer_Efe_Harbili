@@ -13,6 +13,28 @@ public class Error : MonoBehaviour
     {
         // Create an object from the data class with "new"
         errorType = new ErrorType(errorName, errorDamage);
+        developer = FindAnyObjectByType<Developer>();
+    }
+
+    void Update()
+    {
+        // Do nothing if there is no player or the vacuum is off
+        if (developer == null || !developer.IsVacuuming)
+        {
+            return;
+        }
+
+        // How far are we from the developer
+        float distance = Vector3.Distance(transform.position, developer.transform.position);
+
+        // Inside the vacuum range move toward the developer
+        if (distance <= developer.VacuumRange)
+        {
+            transform.position = Vector3.MoveTowards(
+               transform.position,
+               developer.transform.position,
+               developer.VacuumSpeed * Time.deltaTime);
+        }
     }
 
     private void OnTriggerEnter(Collider other)
