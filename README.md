@@ -10,7 +10,7 @@ Every error you suck up cost energy. If you energy hits zero you burn out and ca
 
 
 
-Roles
+Step 1 - Roles
 
 
 
@@ -25,4 +25,16 @@ Roles
 \# Data Class = ErrorType(name, damage)
 
 
+
+Step 2 - Inheritance
+
+
+
+\# Base Class = 'Interactable' (shared touch code: 'OnTriggerEnter', 'GetComponent', 'Destroy')
+
+\# Virtual Method = 'protected virtual void Apply(Developer dev)'
+
+\# Child classes = 'Coffee' (adds energy) and 'Error' (removes energy), both override 'Apply' and call 'base.Apply()'
+
+\# Protected field = 'displayName', set by each child in 'Start()'
 
