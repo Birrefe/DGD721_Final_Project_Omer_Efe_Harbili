@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Decreases the protected value: a red error block that drains energy
-public class Error : MonoBehaviour
+public class Error : Interactable
 {
     [SerializeField] private string errorName = "NullReferenceException";
     [SerializeField] private int errorDamage = 20;
@@ -13,6 +13,8 @@ public class Error : MonoBehaviour
     {
         // Create an object from the data class with "new"
         errorType = new ErrorType(errorName, errorDamage);
+        displayName = errorType.Name;
+
         developer = FindAnyObjectByType<Developer>();
     }
 
@@ -37,17 +39,10 @@ public class Error : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter(Collider other)
+    protected override void Apply(Developer dev)
     {
-        // Is the object that touched us the player?
-        Developer dev = other.GetComponent<Developer>();
-
-        if (dev != null)
-        {
-            Debug.Log("Hit " + errorType.Name + "! -" + errorType.Damage + " energy");
-            dev.Energy -= errorType.Damage; // goes through the guard in the setter
-            Destroy(gameObject);            // the error is "cleaned"
-        }
+        base.Apply(dev);
+        dev.Energy -= errorType.Damage;
     }
 
 }

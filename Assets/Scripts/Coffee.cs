@@ -1,18 +1,17 @@
 using UnityEngine;
 
-public class Coffee : MonoBehaviour
+public class Coffee : Interactable
 {
     [SerializeField] private float energyAmount = 30f;
 
-    private void OnTriggerEnter(Collider other)
+    void Start()
     {
-        Developer dev = other.GetComponent<Developer>();
+        displayName = "Coffee";
+    }
 
-        if (dev != null )
-        {
-            Debug.Log("Coffee! +" + energyAmount + "energy");
-            dev.Energy += energyAmount; 
-            Destroy(gameObject);
-        }
+    protected override void Apply(Developer dev)
+    {
+        base.Apply(dev);
+        dev.Energy += energyAmount;
     }
 }
